@@ -1,0 +1,46 @@
+
+# Node js Event Loop :
+> The Node.js event loop is a mechanism provided by libuv that allows Node.js to perform non-blocking I/O operations by executing callbacks in different phases.
+> Node.js event loop is different from the browser event loop and works in multiple phases.
+
+
+EX:-
+    setTimeout(() => console.log("timeout"), 0);
+    setImmediate(() => console.log("immediate");
+    Promise.resolve().then(() => console.log("promise"));
+    process.nextTick(() => console.log("nextTick"));
+EX: -
+nextTick
+promise
+timeout
+immediate
+
+
+process.nextTick → runs immediately after current stack
+Promise → Microtask Queue
+setTimeout → Timers Phase
+setImmediate → Check Phase
+👉 nextTick always runs before Promises
+
+
+
+Q: Who manages the Node.js event loop?
+👉 libuv  what is this libuv 
+    What is libuv?
+    > libuv is a C library used by Node.js to handle asynchronous operations like file I/O, networking, timers, and the event loop.
+    > libuv runs the event loop and manages background threads
+    > JavaScript in Node.js is single-threaded, meaning it executes one piece of JS code at a time, but Node.js itself is not fully single-threaded.
+
+Node.js uses libuv to manage the event loop and asynchronous I/O.
+JavaScript runs on a single thread, but heavy tasks are offloaded to a thread pool.
+process.nextTick has the highest priority and runs before Promises and timers
+
+
+Q: Is Node.js single-threaded?
+No — Node.js is not single-threaded.
+
+>  Because Node.js uses multiple threads internally (via libuv’s thread pool) to handle I/O and background tasks, even though JavaScript runs on a single main thread.
+
+
+Q: Which is faster — nextTick or Promise?
+👉 process.nextTick   what is this process.nextTick 
